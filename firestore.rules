@@ -27,8 +27,20 @@ service cloud.firestore {
 
     // ---- SUBMISSIONS (Trip Inquiry form) ----
     match /submissions/{subId} {
-      // Anyone (including logged-out visitors) can submit the inquiry form
-      allow create: if true;
+      // Anyone (including logged-out visitors) can submit a valid inquiry
+      allow create: if request.resource.data.keys().hasAll(['name', 'phone', 'email', 'destination', 'timestamp']) &&
+                    request.resource.data.name is string &&
+                    request.resource.data.name.size() > 0 &&
+                    request.resource.data.name.size() <= 120 &&
+                    request.resource.data.email is string &&
+                    request.resource.data.email.size() > 3 &&
+                    request.resource.data.email.size() <= 160 &&
+                    request.resource.data.phone is string &&
+                    request.resource.data.phone.size() >= 8 &&
+                    request.resource.data.phone.size() <= 30 &&
+                    request.resource.data.destination is string &&
+                    request.resource.data.destination.size() > 0 &&
+                    request.resource.data.destination.size() <= 120;
       // Only admins can view or delete the inquiry list
       allow read: if isAdmin();
       allow update: if isAdmin();
@@ -37,9 +49,16 @@ service cloud.firestore {
 
     // ---- REVIEWS (new — homepage review system) ----
     match /reviews/{reviewId} {
-      // Any signed-in visitor can submit a review; it starts as "pending"
+      // Any signed-in visitor can submit a valid review; it starts as "pending"
       allow create: if request.auth != null &&
-                    request.resource.data.status == 'pending';
+                    request.resource.data.status == 'pending' &&
+                    request.resource.data.uid == request.auth.uid &&
+                    request.resource.data.rating is int &&
+                    request.resource.data.rating >= 1 &&
+                    request.resource.data.rating <= 5 &&
+                    request.resource.data.text is string &&
+                    request.resource.data.text.size() > 0 &&
+                    request.resource.data.text.size() <= 2000;
       // Public can read all reviews (approved filter is done in the app query).
       // Admins can read everything including pending for moderation.
       allow read: if true;

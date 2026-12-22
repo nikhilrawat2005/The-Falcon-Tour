@@ -376,7 +376,7 @@
 <header class="scrolled" id="siteHeader">
 <div class="wrap">
 <a class="logo logo-admin" href="index.html">
-<img width="1536" height="1024" alt="The Falcon Tour" class="logo-img" src="assets/images/logo.png"/>
+<img width="1536" height="1024" alt="The Falcon Tour" class="logo-img" src="assets/images/logo.png" loading="eager" decoding="async"/>
 <span class="logo-text">The <em>Falcon</em> Tour<small>ADMIN PORTAL</small></span>
 </a>
 <nav aria-hidden="true" class="mainnav"></nav>
@@ -568,11 +568,13 @@
                 <label>Joined On (Date &amp; Time)</label>
                 <span>${joined}</span>
               </div>
-              <button type="button" class="admin-delete-btn" onclick="deleteAdminDoc('users', '${doc.id}', 'user')">${TRASH} Delete</button>
+              <button type="button" class="admin-delete-btn" onclick="deleteAdminDoc('users', '${escapeHtml(doc.id)}', 'user')">${TRASH} Delete</button>
             </div>
           </div>
         `;
       }).join('');
+    }, (err) => {
+      document.getElementById('usersList').innerHTML = `<p class="admin-empty" style="color:#ff8a8a;">Could not load users: ${escapeHtml(err.message)}</p>`;
     });
 
     // 2. Load submissions (Trip Inquiries tab)
@@ -654,11 +656,13 @@
                 <label>Submitted On (Date &amp; Time)</label>
                 <span>${submittedFull}</span>
               </div>
-              <button type="button" class="admin-delete-btn" onclick="deleteAdminDoc('submissions', '${doc.id}', 'inquiry')">${TRASH} Delete</button>
+              <button type="button" class="admin-delete-btn" onclick="deleteAdminDoc('submissions', '${escapeHtml(doc.id)}', 'inquiry')">${TRASH} Delete</button>
             </div>
           </div>
         `;
       }).join('');
+    }, (err) => {
+      document.getElementById('subsList').innerHTML = `<p class="admin-empty" style="color:#ff8a8a;">Could not load inquiries: ${escapeHtml(err.message)}</p>`;
     });
 
     // 3. Load reviews (Reviews tab) — collection will populate once the review
@@ -714,12 +718,16 @@
                 <label>Submitted On (Date &amp; Time)</label>
                 <span>${submittedFull}</span>
               </div>
-              ${status !== 'approved' ? `<button type="button" class="admin-delete-btn" style="background:rgba(120,200,120,.1);color:#8fd88f;border-color:rgba(120,200,120,.35);margin-right:8px;" onclick="window.db.collection('reviews').doc('${doc.id}').update({status:'approved'})">Approve</button>` : ''}
-              <button type="button" class="admin-delete-btn" onclick="deleteAdminDoc('reviews', '${doc.id}', 'review')">${TRASH} Delete</button>
+              ${status !== 'approved'
+                ? `<button type="button" class="admin-delete-btn" style="background:rgba(120,200,120,.1);color:#8fd88f;border-color:rgba(120,200,120,.35);margin-right:8px;" onclick="window.db.collection('reviews').doc('${escapeHtml(doc.id)}').update({status:'approved'})">Approve</button>`
+                : `<button type="button" class="admin-delete-btn" style="background:rgba(217,164,65,.1);color:var(--amber);border-color:rgba(217,164,65,.35);margin-right:8px;" onclick="window.db.collection('reviews').doc('${escapeHtml(doc.id)}').update({status:'pending'})">Hide</button>`}
+              <button type="button" class="admin-delete-btn" onclick="deleteAdminDoc('reviews', '${escapeHtml(doc.id)}', 'review')">${TRASH} Delete</button>
             </div>
           </div>
         `;
       }).join('');
+    }, (err) => {
+      document.getElementById('reviewsList').innerHTML = `<p class="admin-empty" style="color:#ff8a8a;">Could not load reviews: ${escapeHtml(err.message)}</p>`;
     });
   }
 </script>

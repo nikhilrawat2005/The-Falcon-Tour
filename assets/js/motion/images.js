@@ -13,8 +13,38 @@
   window.TFT.Motion.register("images", function (state, tokens, gsap, ScrollTrigger) {
     if (!gsap) return;
 
-    /* 1. Generic fade+scale-in for all img-slot elements */
-    var slots = document.querySelectorAll(".img-slot");
+    /* 0. Smooth fade-in for lazy-loaded images + debounced ScrollTrigger refresh */
+    var refreshTimer = null;
+    function scheduleRefresh() {
+      if (!ScrollTrigger) return;
+      clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(function () {
+        ScrollTrigger.refresh();
+      }, 180);
+    }
+
+    var lazyImgs = document.querySelectorAll('img[loading="lazy"]');
+    if (lazyImgs.length) {
+      lazyImgs.forEach(function (img) {
+        if (img.complete && img.naturalWidth > 0) {
+          img.classList.add("is-loaded");
+          return;
+        }
+        if (state.allowReveal) {
+          img.classList.add("lazy-fade-pending");
+        }
+        function markLoaded() {
+          img.classList.add("is-loaded");
+          scheduleRefresh();
+        }
+        img.addEventListener("load", markLoaded, { once: true });
+        img.addEventListener("error", markLoaded, { once: true });
+      });
+    }
+
+    /* 1. Generic fade+scale-in for below-the-fold img-slot elements
+       (exclude #heroParallax so LCP hero is immediately visible) */
+    var slots = document.querySelectorAll(".img-slot:not(#heroParallax)");
     if (slots.length && state.allowReveal) {
       slots.forEach(function (slot) {
         gsap.set(slot, { autoAlpha: 0, scale: 1.04 });

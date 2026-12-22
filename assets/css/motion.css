@@ -137,3 +137,20 @@ html.motion-fx-off #cursorRing {
   transform: translateY(0) rotateX(0deg);
 }
 
+/* ==========================================================================
+   Smooth Lazy-Loaded Image Transitions
+   - Images marked with data-lazy-fade fade in smoothly once decoded so
+     lazy-loaded cards/galleries never pop in abruptly.
+   ========================================================================== */
+img.lazy-fade-pending {
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+img.lazy-fade-pending.is-loaded {
+  opacity: 1;
+}
+html.motion-reduced img.lazy-fade-pending {
+  opacity: 1 !important;
+  transition: none !important;
+}
+
