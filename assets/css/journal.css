@@ -284,15 +284,15 @@
   picture{display:contents;}
   .img-slot.has-img img{
     width:100%;height:100%;object-fit:cover;object-position:center;
-    display:block;transform:scale(1.08);
+    display:block;transform:scale(1);
     transition:transform 1.1s cubic-bezier(.22,.68,0,1.01), filter .6s ease;
     filter:saturate(1.04) contrast(1.02);
     will-change:transform;
   }
   .activity-card:hover .img-slot.has-img img,
   .pkg-card:hover .img-slot.has-img img,
-  .trip-card:hover .img-slot.has-img img{transform:scale(1.16);}
-  .hero-parallax img{transform:scale(1.15);}
+  .trip-card:hover .img-slot.has-img img{transform:scale(1.04);}
+  .hero-parallax img{transform:scale(1);}
 
   /* ===== SCROLL PROGRESS — CSS scroll-driven animation (no JS scroll listener) ===== */
   .scroll-progress{
@@ -787,16 +787,35 @@
   }
   .foot-terms-link:hover{color:var(--amber);}
 
-  /* ===== WHATSAPP FLOAT ===== */
-  .wa-float{
+  /* ===== FLOATING SOCIAL STACK (WHATSAPP, INSTAGRAM, FACEBOOK) ===== */
+  .social-float-stack{
     position:fixed;bottom:24px;right:24px;z-index:200;
-    width:54px;height:54px;border-radius:50%;background:#25D366;
-    display:flex;align-items:center;justify-content:center;
-    box-shadow:0 8px 24px rgba(0,0,0,.28);
-    transition:transform .25s ease;
+    display:flex;flex-direction:column;gap:10px;align-items:center;
   }
-  .wa-float:hover{transform:scale(1.08);}
-  .wa-float svg{width:26px;height:26px;fill:#fff;}
+  .wa-float,
+  .ig-float,
+  .fb-float{
+    width:48px;height:48px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 22px rgba(0,0,0,.28);
+    cursor:pointer;
+    transition:box-shadow .22s ease, opacity .22s ease, filter .22s ease;
+  }
+  .wa-float{background:#25D366;}
+  .ig-float{background:linear-gradient(135deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);}
+  .fb-float{background:#1877F2;}
+  .social-float-stack > a:not(.wa-float):not(.ig-float):not(.fb-float){display:none;}
+  .wa-float:hover,
+  .ig-float:hover,
+  .fb-float:hover{box-shadow:0 12px 28px rgba(0,0,0,.42);filter:brightness(1.08);}
+  .wa-float svg,
+  .ig-float svg,
+  .fb-float svg{width:22px;height:22px;fill:#fff;}
+  @media (max-width:620px){
+    .social-float-stack{bottom:16px;right:16px;gap:8px;}
+    .wa-float,.ig-float,.fb-float{width:44px;height:44px;}
+    .wa-float svg,.ig-float svg,.fb-float svg{width:20px;height:20px;}
+  }
 
   /* ===== RESPONSIVE ===== */
   @media (max-width:980px){

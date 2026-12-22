@@ -333,7 +333,7 @@
   object-fit: cover;
   transition: transform .6s cubic-bezier(.25,1,.5,1);
 }
-.gallery-grid .g-item:hover img { transform: scale(1.05); }
+.gallery-grid .g-item:hover img { transform: scale(1.03); }
 @media (max-width: 640px) {
   .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; }
   .gallery-grid .g-item:first-child { grid-column: span 2; grid-row: span 1; }
