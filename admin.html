@@ -421,7 +421,13 @@
 </div>
 </div>
 <div class="admin-card admin-panel" id="inquiriesPanel">
-<h2>Trip Inquiries <span class="stat-badge" id="subsCountCard">0</span></h2>
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+  <h2 style="margin:0;">Trip Inquiries <span class="stat-badge" id="subsCountCard">0</span></h2>
+  <button type="button" id="exportInquiriesBtn" onclick="exportInquiriesExcel()" class="btn btn-outline" style="display:inline-flex;align-items:center;gap:8px;padding:9px 16px;font-size:12px;border-color:rgba(217,164,65,0.45);color:var(--amber);cursor:pointer;">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    <span>Download Excel (.csv)</span>
+  </button>
+</div>
 <div class="admin-list" id="subsList" style="max-height: 600px; overflow-y: auto;">
 <p class="admin-empty">Loading submission log...</p>
 </div>
@@ -577,10 +583,83 @@
       document.getElementById('usersList').innerHTML = `<p class="admin-empty" style="color:#ff8a8a;">Could not load users: ${escapeHtml(err.message)}</p>`;
     });
 
+    // ---- Export Trip Inquiries to Excel-compatible UTF-8 BOM CSV ----
+    window._latestSubmissions = [];
+    function csvCell(val) {
+      let s = String(val === null || val === undefined ? '' : val).replace(/\r?\n/g, ' ').trim();
+      if (/^[=+\-@]/.test(s)) s = "'" + s;
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    window.exportInquiriesExcel = function() {
+      const rows = window._latestSubmissions || [];
+      if (!rows.length) {
+        alert('No inquiries available to export yet.');
+        return;
+      }
+      const headers = [
+        'S.No',
+        'Client Name',
+        'Email',
+        'Phone Number',
+        'Destination',
+        'Travel Date',
+        'No. of Travellers',
+        'Message',
+        'Submitted Date',
+        'Submitted Time',
+        'Submitted Date & Time'
+      ];
+      const csvLines = [headers.map(csvCell).join(',')];
+      rows.forEach((s, idx) => {
+        const displayPhone = s.countryCode && s.localPhone
+          ? `${s.countryCode} ${s.localPhone}`
+          : (s.phone || '');
+        let travelDates = s.travelDate || '';
+        if (!travelDates && (s.travelFrom || s.travelTo)) {
+          travelDates = (s.travelFrom && s.travelTo)
+            ? `${s.travelFrom} to ${s.travelTo}`
+            : (s.travelFrom || s.travelTo);
+        }
+        let subDate = '';
+        let subTime = '';
+        let subFull = '';
+        if (s.timestamp && s.timestamp.seconds) {
+          const dt = new Date(s.timestamp.seconds * 1000);
+          subDate = dt.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+          subTime = dt.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+          subFull = `${subDate} ${subTime}`;
+        }
+        csvLines.push([
+          idx + 1,
+          s.name || '',
+          s.email || '',
+          displayPhone,
+          s.destination || '',
+          travelDates,
+          s.numTravellers || '',
+          s.message || '',
+          subDate,
+          subTime,
+          subFull
+        ].map(csvCell).join(','));
+      });
+      const blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const today = new Date().toISOString().split('T')[0];
+      a.href = url;
+      a.download = `the-falcon-tour-inquiries-${today}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    };
+
     // 2. Load submissions (Trip Inquiries tab)
     window.db.collection('submissions').orderBy('timestamp', 'desc').onSnapshot((snapshot) => {
       document.getElementById('subsCount').textContent = snapshot.size;
       document.getElementById('subsCountCard').textContent = snapshot.size;
+      window._latestSubmissions = snapshot.docs.map((doc) => doc.data());
       const listContainer = document.getElementById('subsList');
 
       if (snapshot.empty) {

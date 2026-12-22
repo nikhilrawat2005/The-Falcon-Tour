@@ -40,7 +40,7 @@
 </IfModule>
 
 # Block access to hidden/internal files
-<FilesMatch "^(skills-lock\.json|firestore\.rules)$">
+<FilesMatch "^(skills-lock\.json|firestore\.rules|mail-config\.php)$">
   Require all denied
 </FilesMatch>
 

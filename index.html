@@ -2327,6 +2327,19 @@
       userId: currentUser ? currentUser.uid : 'anonymous'
     })
     .then(() => {
+      fetch('api/send-inquiry-email.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name,
+          phone: phone,
+          email: email || '',
+          destination: destination || '',
+          travelDate: travelDate || '',
+          numTravellers: travellers || '',
+          message: message || ''
+        })
+      }).catch(() => {});
       feedback.style.color = '#51cf66';
       feedback.textContent = 'Adventure logged! Our team will contact you shortly.';
       document.getElementById('contactForm').reset();
@@ -2530,6 +2543,20 @@
     })
     .then(() => {
       window._inquirySubmitted = true;
+      fetch('api/send-inquiry-email.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name,
+          phone: phone,
+          email: email || '',
+          destination: destination || '',
+          travelDate: travelDate || '',
+          numTravellers: (travellers && travellers >= 1) ? travellers : '',
+          message: message || ''
+        })
+      }).catch(() => {});
+      feedback.style.color = '#51cf66';
       feedback.style.color = '#51cf66';
       feedback.textContent = 'Adventure logged! Our team will contact you shortly.';
       setTimeout(() => {
