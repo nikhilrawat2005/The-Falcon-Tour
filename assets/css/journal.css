@@ -281,6 +281,7 @@
     max-width:85%;
   }
   .img-slot.has-img{border:none;background:var(--ink);}
+  picture{display:contents;}
   .img-slot.has-img img{
     width:100%;height:100%;object-fit:cover;object-position:center;
     display:block;transform:scale(1.08);
