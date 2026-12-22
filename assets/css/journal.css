@@ -35,11 +35,11 @@
     --space-3xl: clamp(64px, 9.5vw, 128px);
     
     /* Fluid Typography Engine Scale */
-    --font-h1: clamp(36px, 6.5vw, 96px);
-    --font-h2: clamp(26px, 4.2vw, 54px);
-    --font-h3: clamp(20px, 2.5vw, 32px);
-    --font-h4: clamp(17px, 1.8vw, 24px);
-    --font-body: clamp(14px, 1.1vw, 16px);
+    --font-h1: clamp(2rem, 6vw, 4.5rem);
+    --font-h2: clamp(1.5rem, 4vw, 2.75rem);
+    --font-h3: clamp(1.15rem, 2.5vw, 1.85rem);
+    --font-h4: clamp(1.05rem, 1.8vw, 1.4rem);
+    --font-body: clamp(15px, 1.1vw, 16px);
     --font-eyebrow: clamp(10px, 0.9vw, 11.5px);
   }
   *{box-sizing:border-box;}
@@ -70,7 +70,9 @@
   [style*="position:fixed"],[style*="position: fixed"],
   .wrap, header, .modal-wrap, #storyModal, #authModal, #inquiryModal,
   .mobile-nav-panel { max-width:none; }
-  img{max-width:100%;height:auto;display:block;}
+  section{overflow-x:clip;}
+  img,picture,video,svg{max-width:100%;}
+  img{height:auto;display:block;}
   a{color:inherit;text-decoration:none;}
   ul{margin:0;padding:0;list-style:none;}
   /* Headings: Fraunces is the brand choice — preserved as a justified editorial serif for this heritage travel brand */
@@ -485,25 +487,19 @@
   /* ===== HERO ===== */
   .hero{
     position:relative;
-    /* width must be exactly 100% of its parent — never wider */
     width:100%;
     max-width:100%;
-    /* Use 100vh for desktop Windows (no dvh overflow bug).
-       @supports block below applies dvh only for iOS Safari where it's needed. */
-    min-height:100vh;
+    min-height:100svh;
     display:flex;flex-direction:column;justify-content:flex-end;
     color:var(--cream);
     overflow:hidden;
   }
-  @supports (min-height: 100dvh) and (not (-webkit-touch-callout: none)) {
-    /* dvh only for non-iOS devices (Firefox/Chrome on Android) */
-    .hero { min-height: 100dvh; }
-  }
   .hero .img-slot{position:absolute;inset:0;z-index:0;border:none;overflow:hidden;width:100%;height:100%;}
   .hero::after{
     content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg, rgba(8,12,16,.55) 0%, rgba(8,12,16,.08) 35%, rgba(8,12,16,.82) 100%);
+    background:linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0.2) 100%);
     z-index:1;
+    pointer-events:none;
   }
   /* Hero top padding: max 96px per SKILL.md cap */
   .hero-content{position:relative;z-index:2;padding:96px 0 0;}
@@ -512,8 +508,9 @@
     opacity:.3;pointer-events:none;
   }
   .hero h1{
-    font-size:clamp(46px,8vw,96px);
-    line-height:.97;
+    font-size:clamp(2rem, 6vw, 4.5rem);
+    line-height:1.1;
+    overflow-wrap:break-word;
     max-width:900px;
   }
   .hero h1 em{font-style:italic;color:var(--amber);line-height:1.05;padding-bottom:4px;}
@@ -818,12 +815,12 @@
   }
 
   /* ===== RESPONSIVE ===== */
-  @media (max-width:980px){
+  @media (max-width:900px){
     nav.mainnav{display:none;}
-    .burger{display:flex;}
-    .logo-img{height:50px;width:50px;}
-    header.scrolled .logo-img{height:44px;width:44px;}
-    .logo-text{font-size:18px;}
+    .burger{display:flex;min-width:44px;min-height:44px;align-items:center;justify-content:center;}
+    .logo-img{height:44px;width:44px;}
+    header.scrolled .logo-img{height:40px;width:40px;}
+    .logo-text{font-size:17px;}
     .foot-logo .logo-img, footer .logo-img{height:40px;width:40px;}
     .btn-admin{padding:9px 11px;}
     .btn-admin-label{display:none;}
@@ -843,16 +840,37 @@
     .why-item:nth-last-child(-n+2){border-bottom:1px solid var(--line-light);}
     .why-item:last-child{border-bottom:none;}
     .foot-grid{grid-template-columns:1fr 1fr;row-gap:38px;}
-    section{padding:80px 0;}
+    section{padding:72px 0;}
+  }
+  @media (max-width:768px){
+    .carousel-row{
+      overflow-x:auto;
+      scroll-snap-type:x mandatory;
+      -webkit-overflow-scrolling:touch;
+      gap:16px;
+      padding:10px 16px 14px;
+    }
+    .pkg-card{
+      flex:0 0 82vw;
+      max-width:320px;
+      height:360px;
+      scroll-snap-align:start;
+    }
+    .blog-content{max-width:72ch;font-size:16px;}
+    .blog-content table{display:block;width:100%;overflow-x:auto;}
+    .blog-container{padding-left:18px;padding-right:18px;}
+    #inquiryModal input,
+    #inquiryModal select,
+    #inquiryModal textarea{font-size:16px!important;}
   }
   @media (max-width:620px){
-    .wrap{padding:0 18px;}
+    .wrap{padding:0 16px;}
     .logo{gap:10px;}
-    .logo-img{height:44px;width:44px;}
-    header.scrolled .logo-img{height:40px;width:40px;}
-    .logo-text{font-size:16px;}
+    .logo-img{height:40px;width:40px;}
+    header.scrolled .logo-img{height:38px;width:38px;}
+    .logo-text{font-size:15px;}
     .logo-text small{font-size:8px;letter-spacing:.14em;}
-    section{padding:72px 0;}
+    section{padding:56px 0;}
     .activities-grid{grid-template-columns:1fr;}
     .featured-grid{grid-template-columns:1fr;}
     .search-card{grid-template-columns:1fr;margin-bottom:-40px;}
@@ -1055,8 +1073,9 @@ nav.mainnav a.active::after{width:100%;}
    Part 5 — sitewide utility classes (mobile nav + common one-offs)
    ========================================================================== */
 .mobile-nav-panel{
-  display:none;position:fixed;inset:0;z-index:99;
-  background:var(--ink);padding:120px 32px 40px;
+  display:none;position:fixed;inset:0;z-index:300;
+  background:var(--ink);padding:96px 24px 40px;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
   border-left:1px solid rgba(212,175,55,.1);
 }
 .mobile-nav-panel.is-open .mobile-nav-link{opacity:1;transform:translateY(0);}

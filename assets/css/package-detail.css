@@ -105,8 +105,10 @@
   gap: clamp(24px, 4.5vw, 60px);
   align-items: start;
 }
-@media (max-width: 1060px) {
+@media (max-width: 900px) {
   .pkg-body-layout { grid-template-columns: 1fr; }
+  .pkg-sidebar { position: static; }
+  .sidebar-card .btn, .pkg-cta-banner .btn { min-height: 48px; }
 }
 
 .pkg-section { padding: clamp(40px, 7vw, 80px) 0; }
