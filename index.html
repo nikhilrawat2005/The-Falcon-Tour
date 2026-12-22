@@ -53,8 +53,40 @@
 <!-- ============ HERO (hero image is full-bleed background) ============ -->
 <section class="hero" id="top">
 <div class="img-slot has-img hero-parallax" id="heroParallax">
-<img width="1600" height="964" alt="Hot air balloons over Cappadocia at sunrise" id="heroFallbackImg" loading="eager" src="assets/images/turkey/1.webp" decoding="async" fetchpriority="high"/>
+<img alt="The Falcon Tour — Curated Adventure Banner 1" class="hero-slide is-active" decoding="async" fetchpriority="high" id="heroFallbackImg" loading="eager" src="assets/images/hero/banner-1.webp"/>
+<img alt="The Falcon Tour — Curated Adventure Banner 2" class="hero-slide" decoding="async" loading="lazy" src="assets/images/hero/banner-2.webp"/>
+<img alt="The Falcon Tour — Curated Adventure Banner 3" class="hero-slide" decoding="async" loading="lazy" src="assets/images/hero/banner-3.webp"/>
+<img alt="The Falcon Tour — Curated Adventure Banner 4" class="hero-slide" decoding="async" loading="lazy" src="assets/images/hero/banner-4.webp"/>
+<img alt="The Falcon Tour — Curated Adventure Banner 5" class="hero-slide" decoding="async" loading="lazy" src="assets/images/hero/banner-5.webp"/>
 </div>
+<script>
+  (function() {
+    var slides = document.querySelectorAll('#heroParallax .hero-slide');
+    if (slides.length < 2) return;
+    var current = 0;
+
+    function nextSlide() {
+      var next = (current + 1) % slides.length;
+      var target = slides[next];
+      // Ensure lazy-loaded slide is eager-fetched before fading in
+      if (target.getAttribute('loading') === 'lazy') {
+        target.setAttribute('loading', 'eager');
+      }
+      function activate() {
+        slides[current].classList.remove('is-active');
+        target.classList.add('is-active');
+        current = next;
+      }
+      if (target.complete && target.naturalWidth > 0) {
+        activate();
+      } else {
+        target.addEventListener('load', activate, { once: true });
+      }
+    }
+
+    setInterval(nextSlide, 10000);
+  })();
+</script>
 <!-- Top vignette so navbar text stays legible over the image -->
 <div class="hero-top-vignette"></div>
 <div class="hero-content">

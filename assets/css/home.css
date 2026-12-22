@@ -15,12 +15,23 @@
     position:absolute!important;top:0!important;left:0!important;right:0!important;bottom:0!important;
     width:100%!important;height:100%!important;min-width:100%!important;overflow:hidden!important;
   }
-  /* Fallback <img> is the base layer — always visible, zero-risk. */
-  #heroFallbackImg{
+  /* Fallback <img> & hero slideshow slides — always visible, zero-risk, smooth 10s crossfade. */
+  #heroFallbackImg,
+  .hero-slide{
     position:absolute!important;top:0!important;left:0!important;right:0!important;bottom:0!important;
     width:100%!important;height:100%!important;
     object-fit:cover!important;object-position:center!important;
     transform:scale(1.15);
+    opacity:0;
+    transition:opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change:opacity;
+  }
+  .hero-slide.is-active{
+    opacity:1!important;
+    z-index:1;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-slide{transition:none;}
   }
   
 
