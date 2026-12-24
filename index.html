@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 
 <html lang="en">
 <head>
@@ -21,6 +21,24 @@
 <meta content="The Falcon Tour - Curated Adventure Travel From the Himalayas" property="og:title"/><meta content="The Falcon Tour designs curated adventure and leisure travel packages across Dubai, Sri Lanka, Europe, Singapore, Azerbaijan and more, hand-planned from the basecamp." property="og:description"/><meta content="https://thefalcontour.com/assets/images/europe/3.webp" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="https://thefalcontour.com/" property="og:url"/><meta content="website" property="og:type"/><meta content="The Falcon Tour" property="og:site_name"/><meta content="en_US" property="og:locale"/><meta content="summary_large_image" name="twitter:card"/><meta content="The Falcon Tour - Curated Adventure Travel From the Himalayas" name="twitter:title"/><meta content="The Falcon Tour designs curated adventure and leisure travel packages across Dubai, Sri Lanka, Europe, Singapore, Azerbaijan and more, hand-planned from the basecamp." name="twitter:description"/><meta content="https://thefalcontour.com/assets/images/europe/3.webp" name="twitter:image"/><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "name": "The Falcon Tour", "description": "The Falcon Tour designs curated adventure and leisure travel packages across Dubai, Sri Lanka, Europe, Singapore, Azerbaijan and more, hand-planned from the basecamp.", "url": "https://thefalcontour.com/", "image": "https://thefalcontour.com/assets/images/logo.png", "telephone": "+91-8679343402", "email": "thefalcontour@gmail.com", "areaServed": "Worldwide", "priceRange": "$$", "address": {"@type": "PostalAddress", "streetAddress": "Ranikhet, Almora", "addressRegion": "Uttarakhand", "postalCode": "263645", "addressCountry": "IN"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://thefalcontour.com/"}, {"@type": "ListItem", "position": 2, "name": "The Falcon Tour", "item": "https://thefalcontour.com/"}]}</script><script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "The Falcon Tour", "url": "https://thefalcontour.com/", "logo": "https://thefalcontour.com/assets/images/logo.png"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you handle flights and visas, or just accommodation?", "acceptedAnswer": {"@type": "Answer", "text": "We build complete packages: hotels, internal transfers, guided activities, and full itinerary planning. Flights and visas we advise on and help coordinate, but these are booked separately so you retain control over airline choice and visa timelines."}}, {"@type": "Question", "name": "Can the itinerary be customised for our group?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, every trip we plan is treated as a custom job. The packages on the website are starting points. Tell us your dates, group size, budget, and any must-haves and we'll reshape the itinerary around you. Zero extra charge for customisation."}}, {"@type": "Question", "name": "What's the payment and cancellation policy?", "acceptedAnswer": {"@type": "Answer", "text": "We work on a 30% advance deposit to lock in bookings, with the balance due 30 days before departure. Cancellations made 45+ days before travel receive a full refund of the advance. Inside 45 days, refunds depend on vendor policies."}}, {"@type": "Question", "name": "Is travel insurance included in the package?", "acceptedAnswer": {"@type": "Answer", "text": "Travel insurance is not included by default, but we strongly recommend it and can suggest trusted options. For international packages especially, a good policy covering medical emergencies and trip cancellation makes a real difference."}}, {"@type": "Question", "name": "How far in advance should I book?", "acceptedAnswer": {"@type": "Answer", "text": "For international destinations (Europe, Japan, New Zealand, USA), we recommend booking at least 60-90 days ahead. For domestic India packages (Kashmir, Ladakh, Kerala), 30 days is usually fine. Peak season (Dec-Jan, summer) requires earlier planning."}}, {"@type": "Question", "name": "Do you have group or fixed-departure tours?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, we run shared group departures (fixed dates, budget-friendly) alongside fully private custom trips. Our group departures are listed under Fixed Group Tours in the packages section. Private trips can depart any date."}}, {"@type": "Question", "name": "Who do I contact if something goes wrong during the trip?", "acceptedAnswer": {"@type": "Answer", "text": "You'll have our direct WhatsApp number before you leave. We're reachable across IST hours and have local contacts in every destination we cover. If a hotel overbooks, a transfer falls through, or anything else needs fixing, we handle it."}}, {"@type": "Question", "name": "Are the prices per person or total?", "acceptedAnswer": {"@type": "Answer", "text": "All prices shown are per person, based on double-occupancy (two people sharing a room). Solo travellers, triple rooms, or groups of 4+ often get different pricing: fill in the inquiry form with your group size."}}]}</script><link href="assets/css/motion.css?v=20261222" rel="stylesheet"/>
 
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1224836386533112');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1224836386533112&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<script src="assets/js/meta-pixel.js" defer></script>
 </head>
 <body>
 <!-- ============ PRELOADER (LOADING SCREEN) ============ -->
@@ -2327,6 +2345,12 @@
       userId: currentUser ? currentUser.uid : 'anonymous'
     })
     .then(() => {
+      if (typeof window.trackLead === 'function') {
+        window.trackLead({
+          content_name: 'Contact Form',
+          content_category: destination || 'General Inquiry',
+        });
+      }
       fetch('api/send-inquiry-email.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -2438,6 +2462,9 @@
           });
         })
         .then(() => {
+          if (typeof window.trackCompleteRegistration === 'function') {
+            window.trackCompleteRegistration({ content_name: 'User Account Registration' });
+          }
           closeAuthModal();
         })
         .catch((error) => {
@@ -2543,6 +2570,12 @@
     })
     .then(() => {
       window._inquirySubmitted = true;
+      if (typeof window.trackLead === 'function') {
+        window.trackLead({
+          content_name: 'Plan My Trip Form',
+          content_category: destination || 'Custom Trip',
+        });
+      }
       fetch('api/send-inquiry-email.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
